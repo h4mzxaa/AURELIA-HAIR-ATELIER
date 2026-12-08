@@ -1,0 +1,115 @@
+WELCOME TO THE AURELIA HAIR ATELIER WEBSITE TEMPLATE
+
+Thank you for purchasing this website template!
+
+This is a ready-to-customize, responsive single-page HTML website template designed for hair salons, beauty studios, aesthetics, wellness, bridal styling, and similar businesses.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GET STARTED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open `README.txt` for the complete customization guide.
+2. Open `index.html` in your browser to preview the website.
+3. Replace the demo business information with your own.
+4. Replace the demo images and logo with your own branding.
+5. Update your social media links, contact information, and buttons.
+6. Add your own Web3Forms Access Key to activate the booking form.
+7. Update `sitemap.xml` and `robots.txt` with your own domain.
+8. Test the website on desktop and mobile.
+9. Upload the finished website to your hosting.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT'S INCLUDED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Fully responsive single-page website
+• Clean HTML, CSS, and vanilla JavaScript
+• 10 sections: Hero, About, Services, Packages, Team, Gallery,
+  Why Us, Testimonials, Booking, Contact
+• SEO optimized (meta tags, Open Graph, Twitter Cards)
+• Working booking form (powered by Web3Forms)
+• Image lightbox for the gallery
+• Auto-rotating testimonial slider
+• Social media icons with brand-colored hover effects
+• Google Maps location embed
+• Scroll progress bar and smooth scroll animations
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CUSTOMIZATION SERVICE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Don't want to customize the template yourself?
+
+I also offer customization services for this template.
+
+You can contact me if you would like me to customize the website according to your brand and requirements.
+
+Customization can include:
+
+• Adjusting the website theme and colors to match your brand
+• Setting up your brand name, logo, typography, and visual identity
+• Editing existing sections
+• Adding new sections
+• Removing unwanted sections
+• Updating text, images, services, buttons, and links
+• Adjusting the overall look and feel to match your business
+• Setting up your contact/booking form
+• Publishing the completed website for you
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CUSTOMIZATION CHARGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Please note:
+
+**Customization is a separate paid service and is NOT included in the template purchase price.**
+
+If you would like me to customize the template for your business, please contact me for customization options and pricing.
+
+The final customization price will depend on the level of customization and your specific requirements.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INCLUDED REVISIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+**Up to 2 rounds of revisions are included** with the customization service.
+
+This allows you to request changes after the initial customization so we can make the website better suited to your brand and preferences.
+
+Additional revisions or major changes outside the agreed customization scope may require an additional fee.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT — SINGLE-PAGE SERVICE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Customization is provided for the existing **single-page website structure**.
+
+The customization service is focused on a **SINGLE-PAGE WEBSITE**.
+
+**No additional pages are included in this customization service.**
+
+Sections can be edited, added, or removed within the single-page website according to your requirements.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FREE WEBSITE PUBLISHING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+As part of the customization service, I can also publish your completed website for you at **no additional publishing/setup fee**.
+
+Please note that this refers to the website publishing/setup service.
+
+**Domain names, paid hosting plans, premium services, or third-party subscriptions are NOT included** unless specifically stated.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NEED HELP OR CUSTOMIZATION?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+If you would like customization, revisions, or publishing assistance, please contact me through your Etsy order/messages.
+
+You can also contact me via email:
+
+EMAIL: [ha8551652@gmail.com](mailto:ha8551652@gmail.com)
+
+Thank you for supporting my work!
+
+Enjoy your new website!

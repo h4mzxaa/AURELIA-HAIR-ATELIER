@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ==========================================================
+         PAGE TITLE (Shown in browser tab + Google search results)
+         Change this to your salon name / tagline
+         ========================================================== -->
+    <title>Aurelia Hair Atelier — Luxury Hair Salon in DHA Karachi</title>
+
+    <!-- ==========================================================
+         SEO META TAGS
+         Important for Google search visibility.
+         Update keywords with your city and services.
+         ========================================================== -->
+    <meta name="description"
+        content="Aurelia Hair Atelier — a luxury hair salon in DHA Karachi offering precision haircuts, balayage, bridal styling, keratin treatments & men's grooming. Book your appointment today.">
+    <meta name="keywords"
+        content="hair salon Karachi, luxury salon DHA, balayage Karachi, bridal hair styling, precision haircut, keratin treatment, men's grooming, hair colour salon, Aurelia Hair Atelier">
+    <meta name="author" content="Aurelia Hair Atelier">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1E3A2F">
+
+    <!-- ==========================================================
+         OPEN GRAPH (Facebook / WhatsApp link preview)
+         Controls how the link looks when shared on social media
+         ========================================================== -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aurelia Hair Atelier — Luxury Hair Salon in DHA Karachi">
+    <meta property="og:description"
+        content="Precision cuts, hand-painted balayage & bridal artistry in a private Karachi atelier. Reserve your chair today.">
+    <meta property="og:image"
+        content="https://plus.unsplash.com/premium_photo-1661890544468-987bba0624c0?q=80&w=1200&auto=format&fit=crop">
+    <meta property="og:url" content="https://aureliahair.com/">
+
+    <!-- ==========================================================
+         TWITTER CARD (Preview when shared on Twitter / X)
+         ========================================================== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aurelia Hair Atelier — Luxury Hair Salon in DHA Karachi">
+    <meta name="twitter:description"
+        content="Precision cuts, hand-painted balayage & bridal artistry in a private Karachi atelier.">
+    <meta name="twitter:image"
+        content="https://plus.unsplash.com/premium_photo-1661890544468-987bba0624c0?q=80&w=1200&auto=format&fit=crop">
+
+    <!-- ==========================================================
+         FAVICON (Small icon shown in the browser tab)
+         This is an inline SVG favicon — dark green circle with
+         a gold letter "A". To replace it, either change the
+         href value below, or use your own file:
+         href="images/favicon.png"
+         ========================================================== -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231E3A2F'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23B08D57' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E">
+
+    <!-- ==========================================================
+         GOOGLE FONTS (Cormorant Garamond + Outfit)
+         ========================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ==========================================================
+         MAIN STYLESHEET — all styling lives in css/style.css
+         ========================================================== -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ============ SCROLL PROGRESS BAR ============ -->
+    <!-- Thin line at the top that fills as the user scrolls -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ============ NAVIGATION / HEADER ============ -->
+    <!-- Sticky top menu. Hamburger icon appears on mobile -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- ==========================================================
+     HEADER LOGO (OPTIONAL)
+     ----------------------------------------------------------
+     You have TWO options below. Pick ONE and delete the other.
+
+     OPTION 1 — Text logo (default):
+       Uses the salon name. The second word shows in gold italic.
+       Just edit the text to match your salon name.
+
+     OPTION 2 — Image logo:
+       1. Put your logo file at: images/logo.png (or .svg)
+       2. Uncomment OPTION 2 below
+       3. Comment out / delete OPTION 1
+       Recommended size: 180x50 px (PNG with transparent background)
+     ========================================================== -->
+
+            <!-- OPTION 1: Text logo (active by default) -->
+            <a href="#home" class="logo">Aurelia <span>Hair Atelier</span></a>
+
+            <!-- OPTION 2: Image logo (uncomment to use)
+            <a href="#home" class="logo logo-img">
+                  <img src="images/logo.png" alt="Aurelia Hair Atelier">
+             </a> -->
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#packages" class="nav-link">Packages</a>
+                <a href="#team" class="nav-link">Stylists</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#booking" class="nav-btn">Book Now</a>
+            </nav>
+
+            <!-- Mobile menu toggle button -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <!-- First screen: main headline, description, CTA buttons and stats -->
+    <section class="hero" id="home">
+        <div class="hero-shape shape-one"></div>
+        <div class="hero-shape shape-two"></div>
+
+        <div class="hero-container">
+            <div class="hero-text reveal">
+                <p class="hero-kicker">Est. 2012 · Karachi</p>
+                <h1>Hair, sculpted <em>with intention.</em></h1>
+                <p class="hero-desc">
+                    Aurelia is a private hair atelier for people who treat their appearance as
+                    a craft, not a chore. From precision cuts to bridal artistry, every visit
+                    is shaped around your hair's story — not a trend that will fade by spring.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-primary">Reserve a Chair</a>
+                    <a href="#services" class="btn btn-outline">Explore Services</a>
+                </div>
+
+                <!-- Quick stats (years, clients, stylists) -->
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>12+</h3>
+                        <p>Years of craft</p>
+                    </div>
+                    <div class="stat">
+                        <h3>4,800+</h3>
+                        <p>Transformations</p>
+                    </div>
+                    <div class="stat">
+                        <h3>9</h3>
+                        <p>Master stylists</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="hero-image-frame">
+                    <!-- Replace with your own salon image -->
+                    <img src="https://plus.unsplash.com/premium_photo-1661890544468-987bba0624c0?q=80&w=733&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Stylist finishing a client's hair at Aurelia Hair Atelier">
+                    <div class="floating-card">
+                        <div class="floating-ring"></div>
+                        <div>
+                            <strong>4.9 / 5</strong>
+                            <span>from 1,240 clients</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <!-- Image on the left, story + highlights on the right -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image reveal">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80"
+                    alt="Interior of Aurelia Hair Atelier salon">
+                <div class="about-badge">
+                    <span>Since</span>
+                    <strong>2012</strong>
+                </div>
+            </div>
+
+            <div class="about-text reveal">
+                <p class="section-kicker">About the atelier</p>
+                <h2>A quiet room, an unhurried chair, and hair that finally makes sense.</h2>
+                <p class="about-desc">
+                    Aurelia began as a two-chair studio tucked above a flower shop, built on a
+                    simple belief: great hair is a conversation, not a transaction. Today our
+                    atelier still runs on that principle — small enough to remember how you
+                    take your coffee, skilled enough to trust with a wedding morning.
+                </p>
+                <ul class="about-list">
+                    <li><span>01</span> Consultation-first approach for every service</li>
+                    <li><span>02</span> Ammonia-free colour and restorative treatments</li>
+                    <li><span>03</span> Trained across European and South Asian hair textures</li>
+                </ul>
+                <a href="#team" class="link-arrow">Meet the stylists behind it</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SERVICES SECTION ============ -->
+    <!-- Grid of 6 services — each card has icon, title, description and price -->
+    <section class="services" id="services">
+        <div class="section-heading reveal">
+            <p class="section-kicker">What we offer</p>
+            <h2>Services crafted around your hair, not a menu.</h2>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1: Precision Haircuts -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M14 34 L34 14 M14 14 L34 34" stroke="currentColor" stroke-width="2.5" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h3>Precision Haircuts</h3>
+                <p>Cuts mapped to your face shape, growth pattern and lifestyle — finished dry, not just wet.</p>
+                <span class="service-price">From Rs. 2,500</span>
+            </div>
+
+            <!-- Service 2: Styling & Blowouts -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M10 24c0-8 6-14 14-14s14 6 14 14-6 14-14 14" stroke="currentColor" stroke-width="2.5"
+                            fill="none" stroke-linecap="round" />
+                        <circle cx="10" cy="24" r="2.5" fill="currentColor" />
+                    </svg>
+                </div>
+                <h3>Styling & Blowouts</h3>
+                <p>Editorial waves, sleek finishes or soft volume — styled to hold through your whole day.</p>
+                <span class="service-price">From Rs. 3,000</span>
+            </div>
+
+            <!-- Service 3: Colour & Balayage -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M24 8v32M12 16c0 8 6 12 12 12s12-4 12-12" stroke="currentColor" stroke-width="2.5"
+                            fill="none" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h3>Colour & Balayage</h3>
+                <p>Hand-painted colour, gloss and correction work using low-ammonia, hair-first formulas.</p>
+                <span class="service-price">From Rs. 6,500</span>
+            </div>
+
+            <!-- Service 4: Restorative Treatments -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M8 24c4-10 8-16 16-16s12 6 16 16c-4 10-8 16-16 16s-12-6-16-16z" stroke="currentColor"
+                            stroke-width="2.5" fill="none" />
+                        <circle cx="24" cy="24" r="4" fill="currentColor" />
+                    </svg>
+                </div>
+                <h3>Restorative Treatments</h3>
+                <p>Keratin smoothing, protein masks and scalp therapy for hair that's been through a lot.</p>
+                <span class="service-price">From Rs. 4,000</span>
+            </div>
+
+            <!-- Service 5: Bridal & Event Styling -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M24 6 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z"
+                            stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h3>Bridal & Event Styling</h3>
+                <p>Trial sessions, on-site teams and long-hold updos for weddings and formal events.</p>
+                <span class="service-price">From Rs. 15,000</span>
+            </div>
+
+            <!-- Service 6: Men's Grooming -->
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M12 38V16a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v22" stroke="currentColor" stroke-width="2.5"
+                            fill="none" stroke-linecap="round" />
+                        <path d="M12 38h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h3>Men's Grooming</h3>
+                <p>Tailored cuts, beard sculpting and grey blending for a low-maintenance, sharp look.</p>
+                <span class="service-price">From Rs. 2,000</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PACKAGES SECTION ============ -->
+    <!-- Three pricing plans: Essential, Signature (featured), Bridal -->
+    <section class="packages" id="packages">
+        <div class="section-heading reveal">
+            <p class="section-kicker">Members & occasions</p>
+            <h2>Packages built for how often you visit.</h2>
+        </div>
+
+        <div class="packages-grid">
+            <!-- Package 1: Essential -->
+            <div class="package-card reveal">
+                <h3>The Essential</h3>
+                <p class="package-tagline">For a hair routine that just works</p>
+                <div class="package-price"><span>Rs.</span>6,000<small>/ visit</small></div>
+                <ul class="package-features">
+                    <li>Precision haircut</li>
+                    <li>Wash & blow-dry finish</li>
+                    <li>10-minute scalp massage</li>
+                    <li>Personal style consultation</li>
+                </ul>
+                <a href="#booking" class="btn btn-outline btn-block">Choose Essential</a>
+            </div>
+
+            <!-- Package 2: Signature (Featured / highlighted card) -->
+            <div class="package-card featured reveal">
+                <span class="package-badge">Most Loved</span>
+                <h3>The Signature</h3>
+                <p class="package-tagline">Our most-booked full refresh</p>
+                <div class="package-price"><span>Rs.</span>13,500<small>/ visit</small></div>
+                <ul class="package-features">
+                    <li>Everything in Essential</li>
+                    <li>Balayage or root touch-up</li>
+                    <li>Deep-repair protein mask</li>
+                    <li>Styled finish for the day</li>
+                    <li>Complimentary beverage</li>
+                </ul>
+                <a href="#booking" class="btn btn-primary btn-block">Choose Signature</a>
+            </div>
+
+            <!-- Package 3: Bridal -->
+            <div class="package-card reveal">
+                <h3>The Bridal Edit</h3>
+                <p class="package-tagline">For the morning that matters most</p>
+                <div class="package-price"><span>Rs.</span>32,000<small>/ event</small></div>
+                <ul class="package-features">
+                    <li>Trial session, 2 weeks prior</li>
+                    <li>On-site senior stylist team</li>
+                    <li>Hair extensions & jewellery set</li>
+                    <li>Touch-up kit for the event</li>
+                </ul>
+                <a href="#booking" class="btn btn-outline btn-block">Choose Bridal Edit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TEAM / STYLISTS SECTION ============ -->
+    <!-- Four stylist cards — swap with your actual team -->
+    <section class="team" id="team">
+        <div class="section-heading reveal">
+            <p class="section-kicker">The people behind the chairs</p>
+            <h2>Meet our stylists.</h2>
+        </div>
+
+        <div class="team-grid">
+            <!-- Stylist 1 -->
+            <div class="team-card reveal">
+                <div class="team-img"><img
+                        src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80"
+                        alt="Sana Alam, senior stylist"></div>
+                <h3>Sana Alam</h3>
+                <p class="team-role">Creative Director · Colour</p>
+                <p class="team-bio">14 years behind the chair, obsessed with balayage that grows out gracefully.</p>
+            </div>
+
+            <!-- Stylist 2 -->
+            <div class="team-card reveal">
+                <div class="team-img"><img
+                        src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&q=80"
+                        alt="Imran Qureshi, senior stylist"></div>
+                <h3>Imran Qureshi</h3>
+                <p class="team-role">Senior Stylist · Precision Cuts</p>
+                <p class="team-bio">Trained in London and Milan; known for structured, editorial-clean cuts.</p>
+            </div>
+
+            <!-- Stylist 3 -->
+            <div class="team-card reveal">
+                <div class="team-img"><img
+                        src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80"
+                        alt="Hira Baig, bridal specialist"></div>
+                <h3>Hira Baig</h3>
+                <p class="team-role">Bridal & Event Specialist</p>
+                <p class="team-bio">Has styled over 600 weddings; specialises in long-hold, humidity-proof updos.</p>
+            </div>
+
+            <!-- Stylist 4 -->
+            <div class="team-card reveal">
+                <div class="team-img"><img
+                        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80"
+                        alt="Bilal Nasir, men's grooming specialist"></div>
+                <h3>Bilal Nasir</h3>
+                <p class="team-role">Men's Grooming Specialist</p>
+                <p class="team-bio">Sharp fades and beard sculpting with an eye for low-maintenance shape.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ GALLERY SECTION ============ -->
+    <!-- Six images in a grid — click opens a lightbox preview -->
+    <section class="gallery" id="gallery">
+        <div class="section-heading reveal">
+            <p class="section-kicker">A glimpse inside</p>
+            <h2>Our recent work & atelier.</h2>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item reveal g-tall"><img
+                    src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80"
+                    alt="Salon workstation at Aurelia"></div>
+            <div class="gallery-item reveal"><img
+                    src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=80"
+                    alt="Freshly coloured hair close-up"></div>
+            <div class="gallery-item reveal"><img
+                    src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80"
+                    alt="Precision haircut in progress"></div>
+            <div class="gallery-item reveal g-tall"><img
+                    src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=80"
+                    alt="Stylist working with client"></div>
+            <div class="gallery-item reveal"><img
+                    src="https://images.unsplash.com/photo-1523263685509-57c1d050d19b?auto=format&fit=crop&w=700&q=80"
+                    alt="Bridal hair styling detail"></div>
+            <div class="gallery-item reveal"><img
+                    src="https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&fit=crop&w=700&q=80"
+                    alt="Finished hairstyle result"></div>
+        </div>
+    </section>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <!-- Fullscreen overlay that opens when a gallery image is clicked -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <img src="" alt="Enlarged gallery image" id="lightboxImg">
+    </div>
+
+    <!-- ============ WHY CHOOSE US SECTION ============ -->
+    <!-- Four reason cards on a dark background -->
+    <section class="why-us" id="why-us">
+        <div class="why-container">
+            <div class="why-text reveal">
+                <p class="section-kicker light">Why clients stay</p>
+                <h2>Because good hair days shouldn't be occasional.</h2>
+                <p class="why-desc">
+                    We built Aurelia around the details most salons skip — the consultation
+                    before the scissors, the products that actually suit your hair, and a
+                    team that remembers your last visit without checking a file.
+                </p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon">✦</div>
+                    <h3>Certified Master Stylists</h3>
+                    <p>Every stylist trains internationally and recertifies yearly.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">✦</div>
+                    <h3>Premium, Gentle Formulas</h3>
+                    <p>Low-ammonia colour and sulphate-free care lines only.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">✦</div>
+                    <h3>Private, Unhurried Studio</h3>
+                    <p>Limited daily bookings so no appointment feels rushed.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon">✦</div>
+                    <h3>Honest Consultations</h3>
+                    <p>We'll tell you when a trend won't suit your hair — and why.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS SECTION ============ -->
+    <!-- Review slider with prev/next arrows and dots -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-heading reveal">
+            <p class="section-kicker">Kind words</p>
+            <h2>What our clients say.</h2>
+        </div>
+
+        <div class="testimonial-slider reveal">
+            <div class="testimonial-track" id="testimonialTrack">
+                <!-- Review 1 -->
+                <div class="testimonial-card">
+                    <p>"I've chased good balayage for years. Sana finally gave me colour that grows out looking
+                        intentional instead of patchy."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80"
+                            alt="Client portrait">
+                        <div><strong>Mahnoor Sheikh</strong><span>Client since 2021</span></div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="testimonial-card">
+                    <p>"Hira and her team did my entire bridal party. Twelve hours, zero touch-ups needed, and everyone
+                        looked like themselves — just polished."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=80"
+                            alt="Client portrait">
+                        <div><strong>Ayesha Farooq</strong><span>Bridal client</span></div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="testimonial-card">
+                    <p>"First salon that talked me out of a haircut that wouldn't suit me. That honesty is why I've been
+                        coming back for three years."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                            alt="Client portrait">
+                        <div><strong>Talha Rizvi</strong><span>Client since 2022</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider controls: previous arrow, dots, next arrow -->
+            <div class="testimonial-controls">
+                <button id="prevTestimonial" aria-label="Previous review">&larr;</button>
+                <div class="testimonial-dots" id="testimonialDots"></div>
+                <button id="nextTestimonial" aria-label="Next review">&rarr;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BOOKING SECTION ============ -->
+    <!-- Appointment form powered by Web3Forms (submits to email) -->
+    <section class="booking" id="booking">
+        <div class="booking-container">
+            <div class="booking-text reveal">
+                <p class="section-kicker light">Reserve your chair</p>
+                <h2>Let's find you a time.</h2>
+                <p>
+                    Tell us what you're after and when suits you — our front desk will
+                    confirm your appointment within a few hours over phone or email.
+                </p>
+                <div class="booking-info">
+                    <p>📞 +92 300 1234567</p>
+                    <p>🕒 Tue – Sun, 10:00 AM – 8:00 PM</p>
+                </div>
+            </div>
+
+            <form class="booking-form reveal" id="bookingForm" method="POST">
+
+                <!-- ==========================================================
+                     WEB3FORMS ACCESS KEY
+                     Replace "YOUR_ACCESS_KEY_HERE" with your own key.
+                     Get a free key from https://web3forms.com — form
+                     submissions will then arrive in your email inbox.
+                     ========================================================== -->
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <input type="hidden" name="subject" value="New Appointment Request">
+                <input type="hidden" name="from_name" value="Beauty Website Booking">
+
+                <!-- Personal details: name + phone -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="fullName" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="03xx xxxxxxx" required>
+                    </div>
+                </div>
+
+                <!-- Service details: service + preferred stylist -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="service">Service</label>
+                        <select id="service" name="service" required>
+                            <option value="" disabled selected>Select a service</option>
+                            <option>Precision Haircut</option>
+                            <option>Styling & Blowout</option>
+                            <option>Colour & Balayage</option>
+                            <option>Restorative Treatment</option>
+                            <option>Bridal & Event Styling</option>
+                            <option>Men's Grooming</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stylist">Preferred stylist (optional)</label>
+                        <select id="stylist" name="stylist">
+                            <option value="">No preference</option>
+                            <option>Sana Alam</option>
+                            <option>Imran Qureshi</option>
+                            <option>Hira Baig</option>
+                            <option>Bilal Nasir</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Preferred date and time -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Preferred date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Preferred time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                </div>
+
+                <!-- Optional notes field -->
+                <div class="form-group">
+                    <label for="notes">Anything we should know?</label>
+                    <textarea id="notes" name="notes" rows="3"
+                        placeholder="Hair goals, allergies, occasion..."></textarea>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="btn btn-primary btn-block">
+                    Confirm Appointment
+                </button>
+
+                <!-- Success message shown by JavaScript after submission -->
+                <p class="form-success" id="formSuccess">
+                    Thank you! Your request has been received — we'll confirm shortly. ✓
+                </p>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <!-- Address, phone, email, opening hours and Google Map embed -->
+    <section class="contact" id="contact">
+        <div class="section-heading reveal">
+            <p class="section-kicker">Find us</p>
+            <h2>Visit the atelier.</h2>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-details reveal">
+                <!-- Update these with your real contact details -->
+                <div class="contact-item">
+                    <h3>Address</h3>
+                    <p>14-C Zamzama Boulevard, Phase V, DHA, Karachi</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <p>+92 300 1234567</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p>hello@aureliahair.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Opening Hours</h3>
+                    <p>Tuesday – Sunday: 10:00 AM – 8:00 PM<br>Monday: Closed</p>
+                </div>
+
+                <!-- Social links — replace the href="#" with your real profile URLs -->
+                <div class="social-icons">
+                    <!-- Instagram -->
+                    <a href="#" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                        </svg>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="#" aria-label="Facebook" title="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="#" aria-label="WhatsApp" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-map reveal">
+                <!-- Google Map embed — change q= to your own location -->
+                <iframe src="https://www.google.com/maps?q=DHA%20Phase%205%20Karachi&output=embed" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" title="Aurelia Hair Atelier location map">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+ <!-- ==========================================================
+                     FOOTER LOGO (OPTIONAL)
+     ----------------------------------------------------------
+     Same as header — pick either text OR image logo.
+     If you used an image logo in the header, use the same here.
+     ========================================================== -->
+
+                <!-- OPTION 1: Text logo (active by default) -->
+                <a href="#home" class="logo">Aurelia <span>Hair Atelier</span></a>
+
+                <!-- OPTION 2: Image logo (uncomment to use)
+                <a href="#home" class="logo logo-img">
+                    <img src="images/logo.png" alt="Aurelia Hair Atelier">
+                </a> -->
+
+                <p>A private hair studio in DHA, Karachi — crafted cuts, gentle colour, unhurried care.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#packages">Packages</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Studio</h4>
+                <a href="#team">Stylists</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#booking">Book Now</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Get in touch</h4>
+                <p>+92 300 1234567</p>
+                <p>hello@aureliahair.com</p>
+
+                <!-- Social links — replace the href="#" with your real profile URLs -->
+                <div class="social-icons">
+                    <!-- Instagram -->
+                    <a href="#" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                        </svg>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="#" aria-label="Facebook" title="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="#" aria-label="WhatsApp" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright — the year is filled in automatically by JavaScript -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Aurelia Hair Atelier. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to top button (bottom-right corner) -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+
+    <!-- ============ MAIN JAVASCRIPT ============ -->
+    <!-- All interactions (menu, slider, lightbox, form) live in this file -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

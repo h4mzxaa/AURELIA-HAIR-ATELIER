@@ -1,0 +1,135 @@
+========================================================
+  AURELIA HAIR ATELIER — TEMPLATE LICENSE
+========================================================
+
+Thank you for purchasing this template.
+
+This license explains what you can and cannot do
+with the AURELIA HAIR ATELIER website template.
+Please read it carefully before using the template.
+
+════════════════════════════════════════════════════════
+📋 LICENSE TYPE
+════════════════════════════════════════════════════════
+
+Single-Use License
+→ Valid for ONE website per purchase
+
+If you need this template for multiple websites,
+please purchase additional licenses.
+
+════════════════════════════════════════════════════════
+✅ YOU CAN:
+════════════════════════════════════════════════════════
+
+✓ Use this template for your own business website
+✓ Use this template for ONE client project
+✓ Modify colors, text, images freely
+✓ Use it commercially (earn money from it)
+✓ Host it on any platform (Netlify, Vercel, cPanel, etc.)
+✓ Use your own domain name
+✓ Keep it forever (no expiry date)
+✓ Edit the HTML, CSS, and JavaScript code
+
+════════════════════════════════════════════════════════
+❌ YOU CANNOT:
+════════════════════════════════════════════════════════
+
+✗ Resell or redistribute as-is
+✗ Share with others (it's for you only)
+✗ Use for multiple client projects
+✗ Use for multiple websites
+✗ Claim original authorship of the template
+✗ Include in another template bundle
+✗ Upload to template marketplaces (Etsy, ThemeForest, etc.)
+✗ Give away for free
+✗ Sub-license the template to others
+
+════════════════════════════════════════════════════════
+📷 IMAGES LICENSE
+════════════════════════════════════════════════════════
+
+All images in this template are from Unsplash.com
+and are free for commercial use under the
+Unsplash License.
+
+You can:
+✓ Use them commercially
+✓ Modify them
+✓ No attribution required (but appreciated)
+
+For details: https://unsplash.com/license
+
+⚠️ Important: We recommend replacing them with
+your own photos for a unique look. Your brand
+deserves original imagery.
+
+════════════════════════════════════════════════════════
+🎨 FONTS LICENSE
+════════════════════════════════════════════════════════
+
+Fonts used in this template:
+• Cormorant Garamond — Google Fonts (Open Font License)
+• Outfit — Google Fonts (Open Font License)
+
+Both are free for commercial use.
+For details: https://fonts.google.com
+
+════════════════════════════════════════════════════════
+💻 CODE LICENSE
+════════════════════════════════════════════════════════
+
+The HTML, CSS, and JavaScript code is
+copyrighted and licensed to you for
+single use only.
+
+You may modify the code for your own use,
+but you may not redistribute it or claim
+it as your own work.
+
+════════════════════════════════════════════════════════
+🔗 THIRD-PARTY SERVICES
+════════════════════════════════════════════════════════
+
+This template uses the following free services:
+
+• Web3Forms — for booking form submissions
+  https://web3forms.com
+  Free tier: 250 submissions per month
+
+• Google Maps Embed — for location display
+  https://maps.google.com
+  Free for personal and commercial use
+
+• Google Fonts — for typography
+  https://fonts.google.com
+  Free under Open Font License
+
+Each service has its own terms of use.
+Please review them if you plan to scale usage.
+
+════════════════════════════════════════════════════════
+🔄 REFUNDS
+════════════════════════════════════════════════════════
+
+Digital products are non-refundable.
+
+Please read the description carefully
+before purchasing.
+
+If you have an issue, contact us first —
+we'll do our best to help.
+
+════════════════════════════════════════════════════════
+📧 CONTACT
+════════════════════════════════════════════════════════
+
+For licensing questions or support:
+Email: ha8551652@gmail.com
+
+Response time: 24-48 hours.
+
+════════════════════════════════════════════════════════
+© 2026 [Your Name / Studio]
+All rights reserved.
+════════════════════════════════════════════════════════

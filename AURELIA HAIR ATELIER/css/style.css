@@ -1,0 +1,1905 @@
+/* ==========================================================================
+   AURELIA HAIR ATELIER — STYLESHEET
+   --------------------------------------------------------------------------
+   Table of Contents:
+   1.  Variables (design tokens)
+   2.  Reset / Base
+   3.  Layout Helpers
+   4.  Header / Navigation
+   5.  Hero
+   6.  About
+   7.  Services
+   8.  Packages
+   9.  Team
+   10. Gallery & Lightbox
+   11. Why Us
+   12. Testimonials
+   13. Booking
+   14. Contact (incl. Social Icons)
+   15. Footer & Back-to-top
+   16. Animations (keyframes)
+   17. 404 ERROR PAGE
+   18. Responsive Media Queries
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIABLES (design tokens)
+   --------------------------------------------------------------------------
+   All colours, fonts and reusable values live here.
+   Change these once and they update across the entire site.
+   ========================================================================== */
+:root {
+  /* Colours */
+  --ivory: #F6F1E7;
+  /* Light cream background */
+  --paper: #FBF8F2;
+  /* Off-white card background */
+  --charcoal: #211B18;
+  /* Dark heading / text colour */
+  --forest: #1E3A2F;
+  /* Primary brand green */
+  --forest-dark: #142822;
+  /* Darker green for gradients */
+  --gold: #B08D57;
+  /* Accent gold (buttons, highlights) */
+  --gold-light: #D9BD8C;
+  /* Lighter gold (on dark backgrounds) */
+  --rose: #B9705B;
+  /* Secondary accent (prices, kickers) */
+  --text: #2B2420;
+  /* Body text colour */
+  --text-muted: #6E6259;
+  /* Secondary / muted text */
+  --border: rgba(43, 36, 32, 0.1);
+  /* Subtle border colour */
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', serif;
+  /* Headings */
+  --font-body: 'Outfit', sans-serif;
+  /* Body text */
+
+  /* Misc */
+  --radius: 14px;
+  /* Default border radius */
+  --shadow: 0 20px 45px rgba(33, 27, 24, 0.12);
+  /* Card shadow */
+  --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Smooth easing */
+
+  /* Social brand colours (used in the social icon hover states) */
+  --insta-1: #F58529;
+  --insta-2: #DD2A7B;
+  --insta-3: #8134AF;
+  --insta-4: #515BD4;
+  --facebook: #1877F2;
+  --whatsapp: #25D366;
+}
+
+
+/* ==========================================================================
+   2. RESET / BASE
+   --------------------------------------------------------------------------
+   Removes default browser spacing and sets global body styles.
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Enables smooth scrolling for anchor links */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--paper);
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Prevents horizontal scroll from decorative shapes */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Headings use the display (serif) font */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--charcoal);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  /* Fluid font size */
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+/* Visible focus ring for keyboard users (accessibility) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Respect the user's reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   3. LAYOUT HELPERS
+   --------------------------------------------------------------------------
+   Reusable classes: section spacing, headings, reveal animation, buttons.
+   ========================================================================== */
+section {
+  padding: 7rem 6vw;
+  /* Vertical + horizontal spacing on every section */
+  position: relative;
+}
+
+/* Centered heading block used at the top of each section */
+.section-heading {
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin-top: 0.5rem;
+}
+
+/* Small italic label above headings */
+.section-kicker {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--rose);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+
+/* Lighter variant used on dark backgrounds */
+.section-kicker.light {
+  color: var(--gold-light);
+}
+
+/* ---- Scroll reveal animation ----
+   Elements with .reveal start invisible and slide up when they
+   enter the viewport (the .visible class is added by JavaScript). */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block;
+  padding: 0.95rem 2.1rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+}
+
+/* Primary filled button */
+.btn-primary {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(30, 58, 47, 0.35);
+}
+
+/* Outlined / ghost button */
+.btn-outline {
+  background: transparent;
+  border-color: var(--charcoal);
+  color: var(--charcoal);
+}
+
+.btn-outline:hover {
+  background: var(--charcoal);
+  color: var(--ivory);
+  transform: translateY(-3px);
+}
+
+/* Full-width button variant */
+.btn-block {
+  width: 100%;
+  text-align: center;
+}
+
+/* Text link with an animated arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--forest);
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--forest);
+  padding-bottom: 0.15rem;
+  transition: gap var(--transition), opacity var(--transition);
+}
+
+.link-arrow::after {
+  content: '→';
+  transition: transform var(--transition);
+}
+
+.link-arrow:hover::after {
+  transform: translateX(5px);
+  /* Arrow slides right on hover */
+}
+
+
+/* ==========================================================================
+   4. HEADER / NAVIGATION
+   --------------------------------------------------------------------------
+   Fixed top navbar with transparent -> solid transition on scroll.
+   Includes scroll progress bar and mobile hamburger menu.
+   ========================================================================== */
+
+/* Thin gradient bar at top of page that fills as user scrolls */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+  z-index: 1100;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.3rem 6vw;
+  transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+}
+
+/* Applied by JS when the page is scrolled past a threshold */
+.navbar.scrolled {
+  background: rgba(251, 248, 242, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 0.9rem 6vw;
+  box-shadow: 0 8px 30px rgba(33, 27, 24, 0.08);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ==========================================================
+   LOGO STYLES
+   ----------------------------------------------------------
+   Supports both text logo (default) and image logo.
+   - Text logo  : .logo with <span> for the gold italic part
+   - Image logo : .logo.logo-img with an <img> inside
+   ========================================================== */
+
+/* ---- Text logo (default) ---- */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--paper);
+  transition: color var(--transition);
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.navbar.scrolled .logo {
+  color: var(--charcoal);
+}
+
+.logo span {
+  color: var(--gold);
+  font-style: italic;
+  margin-left: 0.25rem;
+}
+
+/* ---- Image logo (optional) ----
+   Applied when <a> has class "logo-img" */
+.logo.logo-img img {
+  display: block;
+  height: 42px;
+  /* Adjust this for your logo height */
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  transition: opacity var(--transition);
+}
+
+/* Header: white logo on hero, dark logo after scroll
+   (Only applies if your logo is a single-colour SVG/PNG) */
+.navbar:not(.scrolled) .logo.logo-img img {
+  filter: brightness(0) invert(1);
+  /* Converts dark logo to white */
+}
+
+/* Footer logo — always light on the dark background */
+.footer .logo.logo-img img {
+  filter: brightness(0) invert(1);
+  height: 46px;
+}
+
+/* Slight fade on hover */
+.logo.logo-img:hover img {
+  opacity: 0.85;
+}
+
+/* Horizontal nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.1rem;
+}
+
+.nav-link {
+  color: var(--paper);
+  font-size: 0.95rem;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color var(--transition);
+}
+
+.navbar.scrolled .nav-link {
+  color: var(--text);
+}
+
+/* Animated underline on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* "Book Now" button inside navbar */
+.nav-btn {
+  background: var(--gold);
+  color: var(--charcoal) !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(176, 141, 87, 0.4);
+}
+
+/* ---- Mobile hamburger button ---- */
+.hamburger {
+  display: none;
+  /* Hidden on desktop, shown below 1150px */
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 2px;
+  background: var(--paper);
+  transition: var(--transition);
+}
+
+.navbar.scrolled .hamburger span {
+  background: var(--charcoal);
+}
+
+/* Transform into an "X" when menu is open */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ==========================================================================
+   5. HERO
+   --------------------------------------------------------------------------
+   Full-screen dark section with headline, CTAs, stats and image.
+   ========================================================================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(160deg, var(--forest-dark), var(--forest) 65%);
+  color: var(--ivory);
+  padding: 8rem 6vw 4rem;
+  overflow: hidden;
+}
+
+/* Decorative floating circles in the background */
+.hero-shape {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--gold-light), transparent 70%);
+  opacity: 0.25;
+  filter: blur(2px);
+  animation: float 9s ease-in-out infinite;
+}
+
+.shape-one {
+  width: 320px;
+  height: 320px;
+  top: -60px;
+  right: 8%;
+}
+
+.shape-two {
+  width: 220px;
+  height: 220px;
+  bottom: -40px;
+  left: 4%;
+  animation-delay: 2.5s;
+}
+
+/* Two-column layout: text on the left, image on the right */
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-kicker {
+  color: var(--gold-light);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.hero-text h1 {
+  color: var(--paper);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  max-width: 620px;
+}
+
+.hero-text h1 em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.hero-desc {
+  color: rgba(246, 241, 231, 0.78);
+  max-width: 480px;
+  margin: 1.4rem 0 2.2rem;
+  font-size: 1.02rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Outline button variant specifically in hero (light border) */
+.hero .btn-outline {
+  border-color: rgba(246, 241, 231, 0.5);
+  color: var(--paper);
+}
+
+.hero .btn-outline:hover {
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+/* Primary button in hero uses gold instead of forest */
+.hero .btn-primary {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+.hero .btn-primary:hover {
+  box-shadow: 0 14px 28px rgba(176, 141, 87, 0.45);
+}
+
+/* Row of quick stats below the buttons */
+.hero-stats {
+  display: flex;
+  gap: 2.6rem;
+  margin-top: 3.2rem;
+}
+
+.stat h3 {
+  color: var(--gold-light);
+  font-size: 2rem;
+}
+
+.stat p {
+  color: rgba(246, 241, 231, 0.65);
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+.hero-visual {
+  position: relative;
+}
+
+/* Image frame with subtle 3D tilt; flattens on hover */
+.hero-image-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  transform: perspective(1000px) rotateY(-4deg);
+  transition: transform 0.6s ease;
+}
+
+.hero-image-frame:hover {
+  transform: perspective(1000px) rotateY(0deg);
+}
+
+.hero-image-frame img {
+  height: 560px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Small white card floating over the hero image */
+.floating-card {
+  position: absolute;
+  bottom: 1.6rem;
+  left: -1.8rem;
+  background: var(--paper);
+  color: var(--text);
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: var(--shadow);
+  animation: floatCard 5s ease-in-out infinite;
+}
+
+.floating-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.floating-card span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Rotating gold ring icon inside the floating card */
+.floating-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  border-top-color: transparent;
+  animation: spin 3.5s linear infinite;
+}
+
+
+/* ==========================================================================
+   6. ABOUT
+   --------------------------------------------------------------------------
+   Two-column section: image on the left, story + highlights on the right.
+   ========================================================================== */
+.about-container {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4.5rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Circular "Since 2012" badge over the image */
+.about-badge {
+  position: absolute;
+  top: -1.4rem;
+  right: -1.4rem;
+  background: var(--gold);
+  color: var(--charcoal);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  box-shadow: var(--shadow);
+  animation: spin 18s linear infinite;
+}
+
+.about-badge span {
+  font-size: 0.7rem;
+}
+
+.about-badge strong {
+  font-size: 1.4rem;
+}
+
+.about-desc {
+  margin: 1.3rem 0 1.6rem;
+}
+
+/* Highlighted bullet list with numbered markers */
+.about-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+  color: var(--text);
+}
+
+.about-list span {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   7. SERVICES
+   --------------------------------------------------------------------------
+   3-column grid of service cards (icon + title + description + price).
+   ========================================================================== */
+.services {
+  background: var(--ivory);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background: var(--paper);
+  padding: 2.4rem 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+
+/* Circular icon wrapper */
+.service-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(30, 58, 47, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest);
+  margin-bottom: 1.3rem;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.service-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Icon inverts + tilts on card hover */
+.service-card:hover .service-icon {
+  background: var(--forest);
+  color: var(--gold-light);
+  transform: rotate(-8deg);
+}
+
+.service-card p {
+  margin: 0.6rem 0 1.1rem;
+  font-size: 0.94rem;
+}
+
+.service-price {
+  color: var(--rose);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   8. PACKAGES
+   --------------------------------------------------------------------------
+   Three pricing cards. Middle one is "featured" (dark + scaled up).
+   ========================================================================== */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1250px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.package-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.6rem 2.2rem;
+  text-align: center;
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.package-card:hover {
+  transform: translateY(-10px) scale(1.015);
+  box-shadow: var(--shadow);
+}
+
+/* Featured card — inverted colours + slightly enlarged */
+.package-card.featured {
+  background: var(--forest);
+  color: var(--paper);
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+.package-card.featured:hover {
+  transform: scale(1.05) translateY(-10px);
+}
+
+.package-card.featured h3,
+.package-card.featured .package-price {
+  color: var(--paper);
+}
+
+.package-card.featured .package-tagline,
+.package-card.featured .package-features li {
+  color: rgba(246, 241, 231, 0.75);
+}
+
+/* "Most Loved" ribbon on the featured card */
+.package-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--charcoal);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+}
+
+.package-tagline {
+  font-size: 0.88rem;
+  margin: 0.5rem 0 1.4rem;
+}
+
+.package-price {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  color: var(--charcoal);
+  margin-bottom: 1.6rem;
+}
+
+.package-price span {
+  font-size: 1.1rem;
+  vertical-align: top;
+  margin-right: 0.2rem;
+}
+
+.package-price small {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.package-features {
+  margin-bottom: 1.8rem;
+  text-align: left;
+}
+
+.package-features li {
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.93rem;
+}
+
+.package-features li:last-child {
+  border-bottom: none;
+}
+
+.package-card.featured .package-features li {
+  border-bottom-color: rgba(246, 241, 231, 0.15);
+}
+
+/* Invert outline button inside the featured (dark) card */
+.package-card.featured .btn-outline {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.package-card.featured .btn-outline:hover {
+  background: var(--paper);
+  color: var(--forest);
+}
+
+
+/* ==========================================================================
+   9. TEAM
+   --------------------------------------------------------------------------
+   4-column grid of stylist cards with photo, name, role and bio.
+   ========================================================================== */
+.team {
+  background: var(--ivory);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.8rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.team-card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.3rem 1.8rem;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+}
+
+.team-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.team-img {
+  border-radius: calc(var(--radius) - 4px);
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+  aspect-ratio: 4/5;
+  /* Keeps all photos the same shape */
+}
+
+.team-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* Subtle zoom on hover */
+.team-card:hover .team-img img {
+  transform: scale(1.08);
+}
+
+.team-role {
+  color: var(--rose);
+  font-size: 0.85rem;
+  margin: 0.3rem 0 0.6rem;
+  font-weight: 500;
+}
+
+.team-bio {
+  font-size: 0.87rem;
+}
+
+
+/* ==========================================================================
+   10. GALLERY & LIGHTBOX
+   --------------------------------------------------------------------------
+   Photo grid with hover "+" overlay. Clicking opens a fullscreen lightbox.
+   ========================================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 220px;
+  gap: 1.2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Tall variant spans 2 rows */
+.gallery-item.g-tall {
+  grid-row: span 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+/* Green overlay with a "+" icon that appears on hover */
+.gallery-item::after {
+  content: '+';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--paper);
+  background: rgba(30, 58, 47, 0.35);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Fullscreen lightbox overlay */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 14, 0.92);
+  z-index: 2000;
+  display: none;
+  /* Toggled to flex by JS */
+  align-items: center;
+  justify-content: center;
+  padding: 4vw;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 10px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 2rem;
+  right: 3rem;
+  background: none;
+  border: none;
+  color: var(--paper);
+  font-size: 2.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+
+/* ==========================================================================
+   11. WHY US
+   --------------------------------------------------------------------------
+   Dark section with a heading on the left and 4 reason cards on the right.
+   ========================================================================== */
+.why-us {
+  background: var(--charcoal);
+  color: var(--paper);
+}
+
+.why-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.why-text h2 {
+  color: var(--paper);
+}
+
+.why-desc {
+  margin-top: 1.2rem;
+  color: rgba(246, 241, 231, 0.65);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem;
+}
+
+.why-card {
+  background: rgba(246, 241, 231, 0.05);
+  border: 1px solid rgba(246, 241, 231, 0.1);
+  padding: 1.8rem;
+  border-radius: var(--radius);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+  background: rgba(246, 241, 231, 0.09);
+}
+
+.why-icon {
+  color: var(--gold);
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.why-card h3 {
+  color: var(--paper);
+  font-size: 1.1rem;
+}
+
+.why-card p {
+  color: rgba(246, 241, 231, 0.6);
+  font-size: 0.88rem;
+  margin-top: 0.4rem;
+}
+
+
+/* ==========================================================================
+   12. TESTIMONIALS
+   --------------------------------------------------------------------------
+   Single-card slider with prev / next buttons and dot indicators.
+   ========================================================================== */
+.testimonial-slider {
+  max-width: 720px;
+  margin: 0 auto;
+  overflow: hidden;
+  /* Hides cards outside the visible area */
+}
+
+.testimonial-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.testimonial-card {
+  min-width: 100%;
+  /* Each slide takes full width */
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.6rem;
+  text-align: center;
+}
+
+.testimonial-card p {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--charcoal);
+  line-height: 1.5;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.6rem;
+}
+
+.testimonial-author img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-author strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.testimonial-author span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.testimonial-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  margin-top: 2rem;
+}
+
+.testimonial-controls button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.testimonial-controls button:hover {
+  background: var(--forest);
+  color: var(--paper);
+  border-color: var(--forest);
+}
+
+.testimonial-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.testimonial-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.testimonial-dots span.active {
+  background: var(--gold);
+  transform: scale(1.3);
+}
+
+
+/* ==========================================================================
+   13. BOOKING
+   --------------------------------------------------------------------------
+   Dark section with contact info on the left and the appointment form
+   on the right. Form is submitted via Web3Forms.
+   ========================================================================== */
+.booking {
+  background: linear-gradient(160deg, var(--forest-dark), var(--forest));
+  color: var(--paper);
+}
+
+.booking-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.booking-text h2 {
+  color: var(--paper);
+}
+
+.booking-text p {
+  color: rgba(246, 241, 231, 0.7);
+  margin-top: 1.1rem;
+  max-width: 400px;
+}
+
+.booking-info {
+  margin-top: 2rem;
+}
+
+.booking-info p {
+  color: var(--gold-light);
+  margin-bottom: 0.6rem;
+}
+
+.booking-form {
+  background: var(--paper);
+  padding: 2.4rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+/* Two-column row inside the form */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Unified styling for all form inputs */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  background: var(--ivory);
+  color: var(--text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Gold focus ring on inputs */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.18);
+  outline: none;
+}
+
+/* Success message shown by JS after submission */
+.form-success {
+  display: none;
+  text-align: center;
+  color: var(--forest);
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.form-success.show {
+  display: block;
+}
+
+
+/* ==========================================================================
+   14. CONTACT (incl. Social Icons)
+   --------------------------------------------------------------------------
+   Contact details on the left, embedded Google Map on the right.
+   Also includes the shared .social-icons component used in
+   the Contact section AND the Footer.
+   ========================================================================== */
+.contact-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 3.5rem;
+}
+
+.contact-item {
+  margin-bottom: 1.6rem;
+}
+
+.contact-item h3 {
+  font-size: 1rem;
+  color: var(--forest);
+  margin-bottom: 0.3rem;
+}
+
+/* ---- Social icons (shared by Contact + Footer) ----
+   Round buttons containing an inline SVG. The SVG uses
+   "currentColor", so it inherits the text colour.
+   On hover, each button shows its brand colour:
+   - Instagram : pink / purple gradient
+   - Facebook  : brand blue
+   - WhatsApp  : brand green */
+.social-icons {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest);
+  background: transparent;
+  transition: transform var(--transition),
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+/* SVG sizing inside the button */
+.social-icons a svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition);
+}
+
+/* Lift the button on hover */
+.social-icons a:hover {
+  transform: translateY(-3px);
+  color: var(--paper);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Slight zoom on the icon itself */
+.social-icons a:hover svg {
+  transform: scale(1.1);
+}
+
+/* ---- Brand-specific hover colours ---- */
+
+/* Instagram — pink / purple gradient */
+.social-icons a[aria-label="Instagram"]:hover {
+  background: linear-gradient(45deg, var(--insta-1), var(--insta-2), var(--insta-3), var(--insta-4));
+  border-color: transparent;
+}
+
+/* Facebook — brand blue */
+.social-icons a[aria-label="Facebook"]:hover {
+  background: var(--facebook);
+  border-color: var(--facebook);
+}
+
+/* WhatsApp — brand green */
+.social-icons a[aria-label="WhatsApp"]:hover {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+}
+
+.contact-map {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  min-height: 340px;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  border: 0;
+}
+
+
+/* ==========================================================================
+   15. FOOTER & BACK-TO-TOP
+   --------------------------------------------------------------------------
+   4-column footer: brand, explore links, studio links, contact info.
+   ========================================================================== */
+.footer {
+  background: var(--charcoal);
+  color: rgba(246, 241, 231, 0.75);
+  padding: 5rem 6vw 0;
+}
+
+.footer-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(246, 241, 231, 0.1);
+}
+
+.footer-brand p {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: rgba(246, 241, 231, 0.55);
+  max-width: 280px;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  margin-bottom: 1.1rem;
+  font-weight: 600;
+}
+
+.footer-links a {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 0.9rem;
+  transition: color var(--transition), padding-left var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--gold-light);
+  padding-left: 4px;
+  /* Slides right on hover */
+}
+
+.footer-contact p {
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+  color: rgba(246, 241, 231, 0.75);
+}
+
+/* ---- Footer social icons ----
+   Dark background needs a light border + white icon by default.
+   Hover colours match the Contact section brand colours. */
+.footer .social-icons a {
+  border-color: rgba(246, 241, 231, 0.2);
+  color: var(--paper);
+}
+
+.footer .social-icons a[aria-label="Instagram"]:hover {
+  background: linear-gradient(45deg, var(--insta-1), var(--insta-2), var(--insta-3), var(--insta-4));
+  border-color: transparent;
+  color: var(--paper);
+}
+
+.footer .social-icons a[aria-label="Facebook"]:hover {
+  background: var(--facebook);
+  border-color: var(--facebook);
+  color: var(--paper);
+}
+
+.footer .social-icons a[aria-label="WhatsApp"]:hover {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: var(--paper);
+}
+
+.footer-bottom {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1.6rem 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(246, 241, 231, 0.45);
+}
+
+/* Floating "back to top" arrow button */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--charcoal);
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  z-index: 900;
+}
+
+/* Shown by JS once the user scrolls down */
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  transform: translateY(-4px);
+}
+
+
+/* ==========================================================================
+   16. ANIMATIONS (keyframes)
+   --------------------------------------------------------------------------
+   Reusable keyframe animations used across the site.
+   ========================================================================== */
+
+/* Gentle floating + rotation for hero shapes */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-25px) rotate(8deg);
+  }
+}
+
+/* Continuous rotation (used by badge + loading ring) */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gentle up/down float for the hero rating card */
+@keyframes floatCard {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ==========================================================================
+   17. 404 ERROR PAGE
+   --------------------------------------------------------------------------
+   Matches hero styling — dark forest gradient with gold accents.
+   No JS required on this page.
+   ========================================================================== */
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, var(--forest-dark), var(--forest) 65%);
+  color: var(--ivory);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Simple top bar with logo */
+.error-nav {
+  padding: 1.5rem 6vw;
+  position: relative;
+  z-index: 2;
+}
+
+.error-nav .logo {
+  color: var(--paper);
+}
+
+/* Centered content area */
+.error-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 6vw 4rem;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.error-content {
+  max-width: 620px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Big 404 number in the display serif font */
+.error-code {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 18vw, 12rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--gold-light);
+  margin: 0.5rem 0 0.8rem;
+  text-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.error-content h1 {
+  color: var(--paper);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-bottom: 1rem;
+}
+
+.error-text {
+  color: rgba(246, 241, 231, 0.72);
+  font-size: 1rem;
+  max-width: 480px;
+  margin: 0 auto 2.2rem;
+}
+
+/* Button row */
+.error-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Match the hero's light-outline style on dark background */
+.error-page .btn-outline {
+  border-color: rgba(246, 241, 231, 0.5);
+  color: var(--paper);
+}
+
+.error-page .btn-outline:hover {
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+.error-page .btn-primary {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+.error-page .btn-primary:hover {
+  box-shadow: 0 14px 28px rgba(176, 141, 87, 0.45);
+}
+
+/* Small quick links row */
+.error-links {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2.8rem;
+  font-size: 0.9rem;
+  color: rgba(246, 241, 231, 0.45);
+}
+
+.error-links a {
+  color: var(--gold-light);
+  transition: color var(--transition);
+}
+
+.error-links a:hover {
+  color: var(--paper);
+}
+
+/* Bottom copyright line */
+.error-footer {
+  padding: 1.5rem 6vw;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(246, 241, 231, 0.4);
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   18. RESPONSIVE MEDIA QUERIES
+   --------------------------------------------------------------------------
+   Breakpoints adjust layouts for tablets and phones.
+   ========================================================================== */
+
+/* ---- Tablets (max width 1100px) ---- */
+@media (max-width: 1100px) {
+
+  .services-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* 3-col -> 2-col */
+  }
+
+  .packages-grid {
+    grid-template-columns: 1fr;
+    /* Stack pricing cards */
+    max-width: 480px;
+  }
+
+  /* Remove the scale transform so the featured card fits nicely */
+  .package-card.featured {
+    transform: none;
+  }
+
+  .package-card.featured:hover {
+    transform: translateY(-10px);
+  }
+
+  .why-container,
+  .contact-container {
+    grid-template-columns: 1fr;
+    /* Stack side-by-side columns */
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- Small tablets (max width 900px) ---- */
+@media (max-width: 900px) {
+
+  .hero-container,
+  .about-container,
+  .booking-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* Move the hero image above the text on mobile */
+  .hero-visual {
+    order: -1;
+  }
+
+  .hero-image-frame img {
+    height: 380px;
+  }
+
+  .about-image {
+    max-width: 420px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- Mobile nav + tighter spacing (max width 1150px) ---- */
+@media (max-width: 1150px) {
+
+  /* Slide-in drawer for nav links */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 78%;
+    max-width: 320px;
+    background: var(--forest-dark);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 2.4rem;
+    gap: 1.6rem;
+    transition: right var(--transition);
+    z-index: 1000;
+  }
+
+  /* Opened state (toggled by JS) */
+  .nav-links.open {
+    right: 0;
+    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Force white text inside the dark drawer */
+  .nav-links .nav-link,
+  .nav-links .nav-btn {
+    color: var(--paper) !important;
+    font-size: 1.05rem;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero-stats {
+    gap: 1.6rem;
+    flex-wrap: wrap;
+  }
+
+  section {
+    padding: 5rem 6vw;
+    /* Reduce section padding on smaller screens */
+  }
+}
+
+/* ---- Phones (max width 640px) ---- */
+@media (max-width: 640px) {
+
+  /* Everything becomes a single column */
+  .services-grid,
+  .team-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    /* Form fields stack vertically */
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 160px;
+    /* Smaller gallery tiles */
+  }
+
+  /* Reposition the floating hero card so it doesn't overflow */
+  .floating-card {
+    left: 0.8rem;
+    bottom: -1.2rem;
+  }
+
+  /* Shrink the about badge on small screens */
+  .about-badge {
+    width: 80px;
+    height: 80px;
+  }
+
+  .about-image {
+    margin-right: 1.4rem;
+  }
+}
